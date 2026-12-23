@@ -1,24 +1,35 @@
 import { SiteLayout } from "@/components/site-layout";
 import { Reveal } from "@/components/reveal";
-import { Mail, MessageCircle, Linkedin, Check, Instagram, Facebook } from "lucide-react";
+import { Mail, Linkedin, Check, Instagram, Facebook } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { CONTACT_EMAIL, CONTACT_SUBJECTS, ROGE_SUBJECT, SOCIAL } from "@/lib/site";
 import { z } from "zod";
 
 const schema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(255),
-  subject: z.string().trim().max(200).optional(),
+  subject: z.string().trim().min(1).max(200),
   message: z.string().trim().min(1).max(2000),
 });
 
-const CONTACT_EMAIL = "olabisi.olaigbe@gidira.com";
-
 export default function ContactPage() {
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [params] = useSearchParams();
+  const fromRoge = params.get("subject") === "roge";
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    subject: fromRoge ? ROGE_SUBJECT : "",
+    message: "",
+  });
   const [busy, setBusy] = useState(false);
   const [modal, setModal] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (fromRoge) setForm((f) => ({ ...f, subject: ROGE_SUBJECT }));
+  }, [fromRoge]);
 
   useEffect(() => {
     if (!modal) return;
@@ -41,7 +52,7 @@ export default function ContactPage() {
       setError(error.message);
       return;
     }
-    setForm({ name: "", email: "", subject: "", message: "" });
+    setForm({ name: "", email: "", subject: fromRoge ? ROGE_SUBJECT : "", message: "" });
     setModal(true);
   };
 
@@ -54,36 +65,66 @@ export default function ContactPage() {
             Let's talk about what's <span className="text-gradient-gold">next.</span>
           </h1>
           <p className="text-foreground/70 mt-5 max-w-md">
-            Coaching enquiries, speaking, podcast invites or partnerships — share a few details and I'll reply within two business days.
+            ROGE enquiries, business consulting, speaking or partnerships. Share a few details and
+            I'll reply within two business days.
           </p>
           <ul className="mt-10 space-y-4 text-sm">
             <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-gold" /><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-gold">{CONTACT_EMAIL}</a></li>
             <li className="flex items-center gap-3"><Instagram className="h-4 w-4 text-gold" />
-              <a href="https://www.instagram.com/olabisiolaigbe?igsh=MXNhMmxxcGRqbzQ3Yw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" className="hover:text-gold">
+              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
                 <span>Olabisi Olaigbe</span>
               </a>
             </li>
             <li className="flex items-center gap-3"><Facebook className="h-4 w-4 text-gold" />
-              <a href="https://web.facebook.com/people/Olabisi-Olaigbe/61584993629911/?mibextid=wwXIfr&rdid=7smVxWuhuwdggztb&share_url=https%3A%2F%2Fweb.facebook.com%2Fshare%2F1CayqHuv2W%2F%3Fmibextid%3DwwXIfr%26ref%3D1%26_rdc%3D1%26_rdr" target="_blank" rel="noopener noreferrer" className="hover:text-gold">
+              <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
                 <span>Olabisi Olaigbe</span>
               </a>
             </li>
             <li className="flex items-center gap-3"><Linkedin className="h-4 w-4 text-gold" />
-              <a href="https://www.linkedin.com/in/olabisi-olaigbe?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" className="hover:text-gold">
+              <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
                 <span>Olabisi Olaigbe</span>
               </a>
             </li>
+            {SOCIAL.rogeInstagram && (
+              <li className="flex items-center gap-3"><Instagram className="h-4 w-4 text-gold" />
+                <a href={SOCIAL.rogeInstagram} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
+                  <span>@roge.ai</span>
+                </a>
+              </li>
+            )}
+            {SOCIAL.rogeLinkedin && (
+              <li className="flex items-center gap-3"><Linkedin className="h-4 w-4 text-gold" />
+                <a href={SOCIAL.rogeLinkedin} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
+                  <span>ROGE on LinkedIn</span>
+                </a>
+              </li>
+            )}
           </ul>
         </Reveal>
 
         <Reveal direction="left" delay={120}>
-          <form onSubmit={handleSubmit} className="bg-card border border-border p-8 space-y-5">
+          <form onSubmit={handleSubmit} className="bg-card border border-border p-6 sm:p-8 space-y-5">
             <Field label="Name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required />
             <Field label="Email" type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} required />
-            <Field label="Subject" value={form.subject} onChange={(v) => setForm({ ...form, subject: v })} required />
             <div>
-              <label className="eyebrow block mb-2">Message</label>
+              <label htmlFor="subject" className="eyebrow block mb-2">Subject</label>
+              <select
+                id="subject"
+                required
+                value={form.subject}
+                onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                className="w-full bg-background border border-border focus:border-gold outline-none px-4 py-3 text-sm"
+              >
+                <option value="" disabled>Choose a subject</option>
+                {CONTACT_SUBJECTS.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="message" className="eyebrow block mb-2">Message</label>
               <textarea
+                id="message"
                 required
                 rows={5}
                 value={form.message}

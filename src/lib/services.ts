@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
-export type Category = "business" | "career";
+export type ServiceCategory = "business" | "career";
+export type Category = ServiceCategory | "faith";
 
 export type Service = {
   id: string;
@@ -11,10 +12,10 @@ export type Service = {
   price: number;
   originalPrice: number | null;
   isFree: boolean;
-  category: Category;
+  category: ServiceCategory;
 };
 
-export function formatPrice(s: { price: number; originalPrice?: number | null; isFree: boolean }) {
+export function formatPrice(s: { price: number; isFree: boolean }) {
   if (s.isFree) return "FREE";
   return `£${s.price}`;
 }
@@ -28,7 +29,7 @@ export function mapService(row: any): Service {
     price: Number(row.price ?? 0),
     originalPrice: row.original_price != null ? Number(row.original_price) : null,
     isFree: !!row.is_free,
-    category: (row.category ?? "business") as Category,
+    category: (row.category === "career" ? "career" : "business") as ServiceCategory,
   };
 }
 

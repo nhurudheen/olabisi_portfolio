@@ -16,6 +16,8 @@ type EbookRow = {
   cover_url: string | null;
   pages: number | null;
   is_free: boolean;
+  category: "business" | "career" | "faith";
+  purchase_url: string | null;
 };
 
 const DEFAULT_COVER = "/ebook-1.jpg";
@@ -60,7 +62,7 @@ export default function AdminEbooks() {
         <span>{r.title}</span>
       </div>
     ), csv: (r) => r.title },
-    { key: "price", header: "Price", render: (r) => (r.is_free ? "FREE" : `£${r.price}`), csv: (r) => r.price },
+    { key: "price", header: "Price / shop", render: (r) => (r.purchase_url ? "Amazon link" : r.is_free ? "FREE" : `£${r.price}`), csv: (r) => (r.purchase_url ? "Amazon" : r.is_free ? "FREE" : r.price) },
     { key: "pages", header: "Pages", render: (r) => r.pages ?? "—" },
     { key: "actions", header: "Actions", render: (r) => (
       <div className="flex gap-2">
@@ -94,11 +96,11 @@ function EbookForm({ editing, onClose, onSaved }: { editing: any | null; onClose
   const [subtitle, setSubtitle] = useState(editing?.subtitle ?? "");
   const [desc, setDesc] = useState(editing?.description ?? "");
   const [price, setPrice] = useState(editing?.price?.toString() ?? "0");
-  const [oldPrice, setOldPrice] = useState(editing?.original_price?.toString() ?? "");
   const [pages, setPages] = useState(editing?.pages?.toString() ?? "");
   const [cover, setCover] = useState(editing?.cover_url ?? "");
+  const [purchaseUrl, setPurchaseUrl] = useState(editing?.purchase_url ?? "");
   const [isFree, setIsFree] = useState(editing?.is_free ?? false);
-  const [category, setCategory] = useState<"business" | "career">((editing?.category as any) ?? "business");
+  const [category, setCategory] = useState<"business" | "career" | "faith">((editing?.category as any) ?? "business");
   const [busy, setBusy] = useState(false);
 
   const save = async (e: React.FormEvent) => {
@@ -109,9 +111,9 @@ function EbookForm({ editing, onClose, onSaved }: { editing: any | null; onClose
       subtitle: subtitle || null,
       description: desc || null,
       price: isFree ? 0 : Number(price),
-      original_price: !isFree && oldPrice ? Number(oldPrice) : null,
       pages: pages ? Number(pages) : null,
       cover_url: cover || null,
+      purchase_url: purchaseUrl || null,
       is_free: isFree,
       category,
     };
@@ -140,17 +142,18 @@ function EbookForm({ editing, onClose, onSaved }: { editing: any | null; onClose
             <select required value={category} onChange={(e) => setCategory(e.target.value as any)} className="w-full bg-background border border-border focus:border-gold outline-none px-4 py-3 text-sm">
               <option value="business">Business</option>
               <option value="career">Career</option>
+              <option value="faith">Faith</option>
             </select>
           </div>
           <div>
             <label className="eyebrow block mb-2">Description</label>
             <textarea required rows={5} value={desc} onChange={(e) => setDesc(e.target.value)} className="w-full bg-background border border-border focus:border-gold outline-none px-4 py-3 text-sm" />
           </div>
+          <F label="Buy link (optional — shows “Get it on Amazon” instead of the cart)" value={purchaseUrl} onChange={setPurchaseUrl} placeholder="https://www.amazon.co.uk/..." />
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isFree} onChange={(e) => setIsFree(e.target.checked)} /> Free ebook</label>
           {!isFree && (
             <>
               <F label="Price (£)" type="number" value={price} onChange={setPrice} required />
-              <F label="Old price (£) — optional" type="number" value={oldPrice} onChange={setOldPrice} />
             </>
           )}
           <F label="Pages" type="number" value={pages} onChange={setPages} />

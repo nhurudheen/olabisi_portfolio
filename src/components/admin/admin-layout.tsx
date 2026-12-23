@@ -1,12 +1,16 @@
 import { NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { LayoutDashboard, ShoppingCart, Briefcase, BookOpen, MessageSquare, User, LogOut, Menu, X, Video } from "lucide-react";
+import { LayoutDashboard, ShoppingCart, Briefcase, BookOpen, MessageSquare, User, LogOut, Menu, X, Video, Rocket, ShieldCheck, Newspaper, Users } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 
 const navItems = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { to: "/admin/services", label: "Services", icon: Briefcase },
+  { to: "/admin/roge-services", label: "ROGE Services", icon: ShieldCheck },
+  { to: "/admin/ventures", label: "Ventures", icon: Rocket },
+  { to: "/admin/blog", label: "Blog", icon: Newspaper },
+  { to: "/admin/subscribers", label: "Subscribers", icon: Users },
   { to: "/admin/meetings", label: "Meeting Session", icon: Video },
   { to: "/admin/ebooks", label: "Ebooks", icon: BookOpen },
   { to: "/admin/messages", label: "Messages", icon: MessageSquare },

@@ -30,6 +30,19 @@
   --color-gold: var(--gold);
   --color-gold-deep: var(--gold-deep);
   --color-ivory: var(--ivory);
+  --color-navy: #101d3a;
+  --color-electric: #2864dc;
+  --color-teal: #19b6a5;
+  --color-mist: #f3f6fc;
+  --color-rline: #d8e0f0;
+  --color-rmuted: #46536b;
+  --color-rsoft: #c6d0e6;
+  --color-rpanel: #18294f;
+  --color-rfoot: #0b1530;
+  --color-sand: #f2eee6;
+  --color-sandline: #dad3c6;
+  --color-sandmuted: #5a5347;
+  --color-brown: #7a5b12;
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Google Sans Flex", "Plus Jakarta Sans", "Montserrat", system-ui, sans-serif;
 }

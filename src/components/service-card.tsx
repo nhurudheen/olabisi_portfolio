@@ -15,12 +15,7 @@ export function ServiceCard({ service }: { service: Service }) {
       <article className="bg-card border border-border/60 hover:border-gold/60 transition-colors p-6 flex flex-col h-full">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-display text-lg leading-tight">{service.title}</h3>
-          <span className="font-display text-gold text-lg whitespace-nowrap">
-            {service.originalPrice ? (
-              <span className="text-muted-foreground text-sm line-through mr-2">£{service.originalPrice}</span>
-            ) : null}
-            {formatPrice(service)}
-          </span>
+          <span className="font-display text-gold text-lg whitespace-nowrap">{formatPrice(service)}</span>
         </div>
         <p className="text-[10px] tracking-[0.2em] uppercase text-gold-deep font-semibold mt-2">
           {service.category}
@@ -28,7 +23,7 @@ export function ServiceCard({ service }: { service: Service }) {
         <p className="text-sm text-foreground/70 mt-2 flex-1 leading-relaxed">{service.description}</p>
         <button
           onClick={() => setOpen(true)}
-          className="mt-5 inline-flex items-center justify-center gap-2 bg-gold text-primary-foreground font-semibold text-[11px] tracking-[0.18em] uppercase px-5 py-3 hover:bg-gold-deep transition-colors"
+          className="mt-5 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold text-primary-foreground font-semibold text-[11px] tracking-[0.18em] uppercase px-5 py-3 hover:bg-gold-deep transition-colors"
         >
           Book this service <ArrowRight className="h-3.5 w-3.5" />
         </button>
@@ -38,7 +33,7 @@ export function ServiceCard({ service }: { service: Service }) {
   );
 }
 
-function ServiceBookingModal({ service, onClose }: { service: Service; onClose: () => void }) {
+export function ServiceBookingModal({ service, onClose }: { service: Service; onClose: () => void }) {
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "" });
   const [date, setDate] = useState<Date | undefined>();
   const [time, setTime] = useState("10:00");

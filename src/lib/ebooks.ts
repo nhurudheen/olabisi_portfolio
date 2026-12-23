@@ -12,9 +12,10 @@ export type Ebook = {
   originalPrice: number | null;
   cover: string;
   pages: number | null;
-  badge: string | null;
+  hasCustomCover: boolean;
   isFree: boolean;
   category: Category;
+  purchaseUrl: string | null;
 };
 
 const DEFAULT_COVER = "/ebook-1.jpg";
@@ -29,10 +30,11 @@ export function mapEbook(row: any): Ebook {
     price: Number(row.price ?? 0),
     originalPrice: row.original_price != null ? Number(row.original_price) : null,
     cover: row.cover_url || DEFAULT_COVER,
+    hasCustomCover: !!row.cover_url,
     pages: row.pages,
-    badge: row.badge,
     isFree: !!row.is_free,
     category: (row.category ?? "business") as Category,
+    purchaseUrl: row.purchase_url || null,
   };
 }
 

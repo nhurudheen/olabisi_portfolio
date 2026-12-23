@@ -53,7 +53,6 @@ export default function AdminServices() {
     { key: "sn", header: "S/N", render: (row) =>services.findIndex((item) => item.id === row.id) + 1, },
     { key: "title", header: "Title" },
     { key: "price", header: "Price", render: (r) => (r.is_free ? "FREE" : `£${r.price}`), csv: (r) => r.price },
-    { key: "original_price", header: "Old price", render: (r) => (r.original_price ? `£${r.original_price}` : "—") },
     {
       key: "actions",
       header: "Actions",
@@ -89,7 +88,6 @@ function ServiceForm({ editing, onClose, onSaved }: { editing: any | null; onClo
   const [title, setTitle] = useState(editing?.title ?? "");
   const [desc, setDesc] = useState(editing?.description ?? "");
   const [price, setPrice] = useState(editing?.price?.toString() ?? "0");
-  const [oldPrice, setOldPrice] = useState(editing?.original_price?.toString() ?? "");
   const [isFree, setIsFree] = useState(editing?.is_free ?? false);
   const [category, setCategory] = useState<"business" | "career">((editing?.category as any) ?? "business");
   const [busy, setBusy] = useState(false);
@@ -101,7 +99,6 @@ function ServiceForm({ editing, onClose, onSaved }: { editing: any | null; onClo
       title,
       description: desc,
       price: isFree ? 0 : Number(price),
-      original_price: oldPrice ? Number(oldPrice) : null,
       is_free: isFree,
       category,
     };
@@ -136,12 +133,7 @@ function ServiceForm({ editing, onClose, onSaved }: { editing: any | null; onClo
             <textarea required rows={4} value={desc} onChange={(e) => setDesc(e.target.value)} className="w-full bg-background border border-border focus:border-gold outline-none px-4 py-3 text-sm" />
           </div>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={isFree} onChange={(e) => setIsFree(e.target.checked)} /> Free service</label>
-          {!isFree && (
-            <>
-              <F label="Price (£)" type="number" value={price} onChange={setPrice} required />
-              <F label="Old price (£) — optional" type="number" value={oldPrice} onChange={setOldPrice} />
-            </>
-          )}
+          {!isFree && <F label="Price (£)" type="number" value={price} onChange={setPrice} required />}
           <button disabled={busy} className="w-full bg-gold text-primary-foreground font-semibold text-xs tracking-[0.16em] uppercase py-3.5 hover:bg-gold-deep disabled:opacity-60 inline-flex items-center justify-center gap-2">
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}Save
           </button>

@@ -120,10 +120,7 @@ export function BookCallModal({ onClose }: { onClose: () => void }) {
                     className={`p-3 border text-left transition-colors ${priceId === p.id ? "border-gold bg-gold/10" : "border-border hover:border-gold/50"}`}
                   >
                     <p className="font-display text-sm">{p.duration_minutes} min</p>
-                    <p className="text-xs mt-1">
-                      {p.original_price && <span className="text-muted-foreground line-through mr-2">£{p.original_price}</span>}
-                      <span className="text-gold font-semibold">£{p.price}</span>
-                    </p>
+                    <p className="text-xs mt-1 text-gold font-semibold">£{p.price}</p>
                   </button>
                 ))}
               </div>

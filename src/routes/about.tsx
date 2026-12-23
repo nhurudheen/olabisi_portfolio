@@ -1,126 +1,92 @@
+import { Link } from "react-router-dom";
 import { SiteLayout } from "@/components/site-layout";
 import { Reveal } from "@/components/reveal";
+import { useVentures } from "@/lib/ventures";
 import portrait from "@/assets/olabisi-portrait.jpg";
-import { Briefcase, ExternalLink } from "lucide-react";
-import gidiraLogo from "@/assets/gidira.png";
 
 export default function AboutPage() {
+  const { data: ventures = [] } = useVentures();
+
   return (
     <SiteLayout>
       <section className="mx-auto max-w-6xl px-5 sm:px-8 py-20 grid md:grid-cols-12 gap-12 items-start">
         <Reveal direction="right" className="md:col-span-5">
-          <div className="relative aspect-4/5 max-w-sm">
+          <div className="relative aspect-[4/5] max-w-sm">
             <div className="absolute -inset-2 border border-gold/40" />
             <img
               src={portrait}
               alt="Olabisi Olaigbe"
-              className="relative w-full h-full object-cover"
-              loading="lazy"
+              className="relative w-full h-full object-cover object-[50%_12%]"
             />
           </div>
         </Reveal>
         <Reveal direction="left" delay={100} className="md:col-span-7">
-          <p className="eyebrow">About</p>
+          <p className="eyebrow">AI Governance &amp; Assurance Professional</p>
           <h1 className="font-display text-4xl md:text-5xl mt-4 leading-tight">
             Numbers-trained. People-obsessed.
           </h1>
-          <div className="prose-invert mt-8 space-y-5 text-foreground/80 leading-relaxed">
+          <div className="mt-8 space-y-5 text-foreground/80 leading-relaxed">
             <p>
-              I’m Olabisi Olaigbe - a Chartered Accountant (ACA) with a decade of cross‑functional experience spanning finance, assurance, operations, and business strategy.
-
+              I'm Olabisi Olaigbe, an AI governance and assurance professional based in Edinburgh. I
+              trained as a chartered accountant (ACA, ICAN) and work in controls assurance in regulated
+              financial services, where my job is to check that important processes work and can be
+              evidenced. I apply the same discipline to AI through ROGE, and to the businesses I advise
+              on structure and systems.
             </p>
-            <p>I help professionals and entrepreneurs grow their income by mastering the three levers that actually create results: <span className="text-gold">clarity</span>, {" "}
-              <span className="text-gold">structure</span> , and {" "}
-              <span className="text-gold">visibility</span>.
-            </p>
-
-            <p>
-              My approach combines analytical discipline with the lived realities of building a career or business from the ground up. Practical. Proven. Built for real life.
+            <p className="text-foreground/65 text-sm">
+              I'm currently developing further specialist knowledge in AI governance and AI management
+              systems, including preparation for the AIGP and ISO/IEC 42001 Lead Implementer qualifications.
             </p>
           </div>
 
-          <div className="hairline my-10" />
-
-          <div className="grid sm:grid-cols-2 gap-8">
-            <div>
-              <p className="eyebrow mb-3">Credentials</p>
-              <ul className="space-y-2 text-sm text-foreground/75">
-                <li>ACA — Institute of Chartered Accountants</li>
-                <li>10+ years corporate finance & strategy</li>
-                <li>Certified Business & Career Coach</li>
-              </ul>
-            </div>
-            <div>
-              <p className="eyebrow mb-3">Work with me</p>
-              <ul className="space-y-2 text-sm text-foreground/75">
-                <li>1:1 private coaching</li>
-                <li>Group programs & masterclasses</li>
-                <li>Corporate workshops</li>
-              </ul>
-            </div>
-          </div>
+          <Link
+            to="/#work"
+            className="mt-9 w-full sm:w-auto inline-flex items-center justify-center bg-gold text-primary-foreground font-semibold text-xs tracking-[0.16em] uppercase px-7 py-4 hover:bg-gold-deep transition-colors"
+          >
+            Work with me
+          </Link>
         </Reveal>
       </section>
 
-      {/* EXPERIENCE / COMPANIES MANAGED */}
       <section className="border-t border-border/60 bg-card/30">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-2">
           <Reveal>
-            <p className="eyebrow">PROJECTS</p>
-            <h2 className="font-display text-3xl md:text-4xl mt-3 max-w-2xl">
-              Companies <span className="text-gradient-gold">led & managed.</span>
-            </h2>
-            <p className="text-foreground/70 mt-4 max-w-xl text-sm">
-              Beyond coaching, I build and lead ventures that move the needle for African SMEs and professionals.
-            </p>
+            <p className="eyebrow mb-5">Credentials</p>
+            <ul className="space-y-4 text-sm">
+              <li>
+                <p className="font-semibold text-foreground">ACA</p>
+                <p className="text-foreground/65 mt-0.5">Institute of Chartered Accountants of Nigeria</p>
+              </li>
+              <li>
+                <p className="font-semibold text-foreground">Controls assurance</p>
+                <p className="text-foreground/65 mt-0.5">
+                  Financial reporting controls and SOX testing in regulated financial services
+                </p>
+              </li>
+              <li>
+                <p className="font-semibold text-foreground">ROGE framework</p>
+                <p className="text-foreground/65 mt-0.5">Creator of the framework for trustworthy AI</p>
+              </li>
+            </ul>
           </Reveal>
-
-          <div className="grid md:grid-cols-2 gap-6 mt-12">
-            <Reveal delay={100}>
-              <a
-                href="https://gidira.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block bg-card border border-border/60 hover:border-gold/60 transition-colors p-7 h-full"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="h-20 w-50 ">
-                    <img src={gidiraLogo} alt="Gidira Logo" className="" />
-                  </div>
-                  <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-gold transition-colors" />
-                </div>
-                <p className="eyebrow ">Founder & Managing Lead</p>
-                <h3 className="font-display text-2xl mt-2 leading-tight">
-                  Gidira — Trusted Vendors Community
-                </h3>
-                <p className="text-sm text-foreground/70 mt-3 leading-relaxed">
-                  A home for trustworthy, reliable vendors in Nigeria — elevating African SMEs through
-                  community, accountability and structured visibility.
-                </p>
-                <p className="text-xs text-gold mt-5 tracking-[0.16em] uppercase inline-flex items-center gap-2">
-                  Visit gidira.com <ExternalLink className="h-3 w-3" />
-                </p>
-              </a>
-            </Reveal>
-
-            <Reveal delay={180}>
-              <div className="bg-card border border-border/60 p-7 h-full flex flex-col">
-                <div className="h-11 w-11 rounded-full border border-gold/40 inline-flex items-center justify-center text-gold">
-                  <Briefcase className="h-5 w-5" />
-                </div>
-                <p className="eyebrow mt-5">Career Highlights</p>
-                <h3 className="font-display text-2xl mt-2 leading-tight">
-                  A decade in finance & strategy
-                </h3>
-                <ul className="text-sm text-foreground/70 mt-4 space-y-2 leading-relaxed list-disc list-inside marker:text-gold">
-                  <li>Corporate finance & advisory across Nigeria & the UK</li>
-                  <li>Audit, assurance and risk advisory engagements</li>
-                  <li>500+ professionals coached into clearer income paths</li>
-                  <li>Speaker on career strategy, structure and visibility</li>
-                </ul>
-              </div>
-            </Reveal>
-          </div>
+          <Reveal delay={100}>
+            <p className="eyebrow mb-5">What I'm building</p>
+            <ul className="space-y-4 text-sm">
+              {ventures.length > 0 ? (
+                ventures.map((v) => (
+                  <li key={v.id}>
+                    <p className="font-semibold text-foreground">{v.name}</p>
+                    <p className="text-foreground/65 mt-0.5">
+                      {v.role}
+                      {v.name === "Gidira" ? " · 700+ businesses joined in its first month" : ""}
+                    </p>
+                  </li>
+                ))
+              ) : (
+                <li className="text-foreground/65">Details are being updated.</li>
+              )}
+            </ul>
+          </Reveal>
         </div>
       </section>
     </SiteLayout>

@@ -1,44 +1,45 @@
 import { useMemo, useState } from "react";
 import { SiteLayout } from "@/components/site-layout";
 import { EbookCard } from "@/components/ebook-card";
+import { CommunitySignup } from "@/components/community-signup";
 import { Reveal } from "@/components/reveal";
 import { useEbooks } from "@/lib/ebooks";
-import type { Category } from "@/lib/services";
-import { CategoryTabs } from "./index";
 import { Search } from "lucide-react";
 
-type Filter = "all" | "free" | "under20" | "20to50" | "over50";
+type Filter = "all" | "business" | "career" | "faith";
+
+const FILTERS: { v: Filter; l: string }[] = [
+  { v: "all", l: "All" },
+  { v: "business", l: "Business" },
+  { v: "career", l: "Career" },
+  { v: "faith", l: "Faith" },
+];
 
 export default function ShopPage() {
   const { data: ebooks = [], isLoading } = useEbooks();
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
-  const [tab, setTab] = useState<Category>("business");
 
   const filtered = useMemo(() => {
     return ebooks.filter((e) => {
-      if (e.category !== tab) return false;
-      if (q && !(`${e.title} ${e.subtitle ?? ""} ${e.description ?? ""}`.toLowerCase().includes(q.toLowerCase())))
+      if (filter !== "all" && e.category !== filter) return false;
+      if (q && !`${e.title} ${e.subtitle ?? ""} ${e.description ?? ""}`.toLowerCase().includes(q.toLowerCase()))
         return false;
-      if (filter === "free") return e.isFree || e.price === 0;
-      if (filter === "under20") return !e.isFree && e.price < 20;
-      if (filter === "20to50") return !e.isFree && e.price >= 20 && e.price <= 50;
-      if (filter === "over50") return !e.isFree && e.price > 50;
       return true;
     });
-  }, [ebooks, q, filter, tab]);
+  }, [ebooks, q, filter]);
 
   return (
     <SiteLayout>
       <section className="border-b border-border/60">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-20 text-center">
           <Reveal>
-            <p className="eyebrow">The Library</p>
+            <p className="eyebrow">Ebooks</p>
             <h1 className="font-display text-4xl md:text-5xl mt-4 max-w-2xl mx-auto leading-tight">
               Ebooks for the work you're <span className="text-gradient-gold">actually doing.</span>
             </h1>
             <p className="text-foreground/70 mt-5 max-w-xl mx-auto">
-              Field-tested frameworks from coaching hundreds of professionals and founders. Instant digital delivery.
+              Practical guides on clarity, business structure and faith. Instant digital delivery.
             </p>
           </Reveal>
         </div>
@@ -46,7 +47,7 @@ export default function ShopPage() {
 
       <section className="mx-auto max-w-6xl px-5 sm:px-8 py-10">
         <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
-          <div className="relative flex-1 max-w-md">
+          <div className="relative flex-1 max-w-md w-full">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="search"
@@ -57,13 +58,7 @@ export default function ShopPage() {
             />
           </div>
           <div className="flex flex-wrap gap-2 text-xs items-center">
-            {([
-              { v: "all", l: "All" },
-              { v: "free", l: "Free" },
-              // { v: "under20", l: "Under £20" },
-              // { v: "20to50", l: "£20 – £50" },
-              // { v: "over50", l: "Over £50" },
-            ] as { v: Filter; l: string }[]).map((b) => (
+            {FILTERS.map((b) => (
               <button
                 key={b.v}
                 onClick={() => setFilter(b.v)}
@@ -74,7 +69,6 @@ export default function ShopPage() {
                 {b.l}
               </button>
             ))}
-            <CategoryTabs value={tab} onChange={setTab} />
           </div>
         </div>
       </section>
@@ -85,7 +79,7 @@ export default function ShopPage() {
         ) : filtered.length === 0 ? (
           <p className="text-center text-muted-foreground py-20">No ebooks match your filter.</p>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {filtered.map((e, i) => (
               <Reveal key={e.id} delay={i * 80}>
                 <EbookCard ebook={e} />
@@ -93,6 +87,10 @@ export default function ShopPage() {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 sm:px-8 pb-20">
+        <CommunitySignup variant="box" />
       </section>
     </SiteLayout>
   );

@@ -75,10 +75,7 @@ export default function AdminMeetings() {
             prices.map((p) => (
               <div key={p.id} className="group bg-card border border-border p-5 rounded-md relative">
                 <p className="font-display text-2xl">{p.duration_minutes} min</p>
-                <p className="mt-2">
-                  {p.original_price && <span className="text-muted-foreground line-through mr-2">£{p.original_price}</span>}
-                  <span className="text-gold font-display text-xl">£{p.price}</span>
-                </p>
+                <p className="mt-2 text-gold font-display text-xl">£{p.price}</p>
                 <div className="absolute inset-0 bg-card/95 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 rounded-md">
                   <button onClick={() => { setEditing(p); setOpen(true); }} className="px-4 py-2 border border-border rounded text-xs hover:border-gold hover:text-gold inline-flex items-center gap-1.5"><Pencil className="h-3.5 w-3.5" /> Edit</button>
                   <button onClick={() => remove(p.id)} className="px-4 py-2 border border-border rounded text-xs hover:border-destructive hover:text-destructive inline-flex items-center gap-1.5"><Trash2 className="h-3.5 w-3.5" /> Delete</button>
@@ -137,13 +134,12 @@ function D({ label, value, children }: { label: string; value?: string; children
 function PriceForm({ editing, onClose, onSaved }: { editing: Price | null; onClose: () => void; onSaved: () => void }) {
   const [duration, setDuration] = useState(editing?.duration_minutes?.toString() ?? "30");
   const [price, setPrice] = useState(editing?.price?.toString() ?? "");
-  const [old, setOld] = useState(editing?.original_price?.toString() ?? "");
   const [busy, setBusy] = useState(false);
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
-    const payload = { duration_minutes: Number(duration), price: Number(price), original_price: old ? Number(old) : null };
+    const payload = { duration_minutes: Number(duration), price: Number(price) };
     const { error } = editing
       ? await supabase.from("meeting_prices").update(payload).eq("id", editing.id)
       : await supabase.from("meeting_prices").insert(payload);
@@ -164,7 +160,6 @@ function PriceForm({ editing, onClose, onSaved }: { editing: Price | null; onClo
           </div>
           <F label="Duration (minutes)" type="number" value={duration} onChange={setDuration} required />
           <F label="Price (£)" type="number" value={price} onChange={setPrice} required />
-          <F label="Discounted from (£) — optional slash price" type="number" value={old} onChange={setOld} />
           <button disabled={busy} className="w-full bg-gold text-primary-foreground font-semibold text-xs tracking-[0.16em] uppercase py-3.5 hover:bg-gold-deep disabled:opacity-60 inline-flex items-center justify-center gap-2">
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}Save
           </button>

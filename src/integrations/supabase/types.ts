@@ -27,6 +27,7 @@ export type Database = {
           pages: number | null
           price: number
           purchase_count: number
+          purchase_url: string | null
           slug: string | null
           subtitle: string | null
           title: string
@@ -44,6 +45,7 @@ export type Database = {
           pages?: number | null
           price?: number
           purchase_count?: number
+          purchase_url?: string | null
           slug?: string | null
           subtitle?: string | null
           title: string
@@ -61,10 +63,164 @@ export type Database = {
           pages?: number | null
           price?: number
           purchase_count?: number
+          purchase_url?: string | null
           slug?: string | null
           subtitle?: string | null
           title?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      roge_services: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          is_published: boolean
+          price_label: string | null
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          id?: string
+          is_published?: boolean
+          price_label?: string | null
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          is_published?: boolean
+          price_label?: string | null
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ventures: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          is_flagship: boolean
+          is_published: boolean
+          link_label: string | null
+          link_url: string | null
+          name: string
+          role: string | null
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_flagship?: boolean
+          is_published?: boolean
+          link_label?: string | null
+          link_url?: string | null
+          name: string
+          role?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_flagship?: boolean
+          is_published?: boolean
+          link_label?: string | null
+          link_url?: string | null
+          name?: string
+          role?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      blog_posts: {
+        Row: {
+          body: string
+          category: string
+          cover_url: string | null
+          created_at: string
+          excerpt: string
+          id: string
+          is_published: boolean
+          meta_description: string | null
+          meta_title: string | null
+          published_at: string
+          read_time: number | null
+          share_image_url: string | null
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          body: string
+          category: string
+          cover_url?: string | null
+          created_at?: string
+          excerpt: string
+          id?: string
+          is_published?: boolean
+          meta_description?: string | null
+          meta_title?: string | null
+          published_at?: string
+          read_time?: number | null
+          share_image_url?: string | null
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          cover_url?: string | null
+          created_at?: string
+          excerpt?: string
+          id?: string
+          is_published?: boolean
+          meta_description?: string | null
+          meta_title?: string | null
+          published_at?: string
+          read_time?: number | null
+          share_image_url?: string | null
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          first_name: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          first_name?: string | null
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          first_name?: string | null
+          id?: string
         }
         Relationships: []
       }
@@ -307,7 +463,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
-      category_type: "business" | "career"
+      category_type: "business" | "career" | "faith"
       order_status: "pending" | "paid" | "failed" | "cancelled"
       order_type: "ebook" | "service" | "meeting"
     }
@@ -438,7 +594,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
-      category_type: ["business", "career"],
+      category_type: ["business", "career", "faith"],
       order_status: ["pending", "paid", "failed", "cancelled"],
       order_type: ["ebook", "service", "meeting"],
     },

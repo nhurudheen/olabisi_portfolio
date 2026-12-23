@@ -4,8 +4,12 @@ import { CartProvider } from "./lib/cart";
 import { AuthProvider } from "./lib/auth";
 import { Toaster } from "@/components/ui/sonner";
 import HomePage from "./routes/index";
+import RogePage from "./routes/roge";
 import AboutPage from "./routes/about";
 import ShopPage from "./routes/shop";
+import BlogPage from "./routes/blog";
+import BlogPostPage from "./routes/blog-post";
+import PrivacyPage from "./routes/privacy";
 import ContactPage from "./routes/contact";
 import CheckoutPage from "./routes/checkout";
 import AdminLogin from "./routes/admin/login";
@@ -18,14 +22,25 @@ import AdminMeetings from "./routes/admin/meetings";
 import AdminEbooks from "./routes/admin/ebooks";
 import AdminMessages from "./routes/admin/messages";
 import AdminProfile from "./routes/admin/profile";
+import AdminVentures from "./routes/admin/ventures";
+import AdminRogeServices from "./routes/admin/roge-services";
+import AdminBlog from "./routes/admin/blog";
+import AdminSubscribers from "./routes/admin/subscribers";
 import PaymentSuccess from "./routes/payment-success";
 import PaymentCancel from "./routes/payment-cancel";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1);
+      const t = window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      return () => window.clearTimeout(t);
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -51,8 +66,12 @@ export default function App() {
         <Toaster richColors position="top-right" />
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/roge" element={<RogePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/shop" element={<ShopPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/payment-success" element={<PaymentSuccess />} />
@@ -69,6 +88,10 @@ export default function App() {
             <Route index element={<AdminDashboard />} />
             <Route path="orders" element={<AdminOrders />} />
             <Route path="services" element={<AdminServices />} />
+            <Route path="roge-services" element={<AdminRogeServices />} />
+            <Route path="ventures" element={<AdminVentures />} />
+            <Route path="blog" element={<AdminBlog />} />
+            <Route path="subscribers" element={<AdminSubscribers />} />
             <Route path="meetings" element={<AdminMeetings />} />
             <Route path="ebooks" element={<AdminEbooks />} />
             <Route path="messages" element={<AdminMessages />} />
