@@ -5,7 +5,7 @@ export type RogeService = {
   id: string;
   title: string;
   description: string;
-  /** Shown only on the home page card. Never shown on the ROGE page. */
+  /** Format or duration line, e.g. "60 minutes". No prices. */
   priceLabel: string | null;
   sortOrder: number;
   isPublished: boolean;
@@ -14,30 +14,39 @@ export type RogeService = {
 /** Used until the roge_services table is added (see supabase/revamp-1.sql and revamp-2.sql). */
 export const DEFAULT_ROGE_SERVICES: RogeService[] = [
   {
-    id: "default-training",
-    title: "Workshops and training",
+    id: "default-discovery",
+    title: "AI Discovery Session",
     description:
-      "Practical AI training for senior teams and staff, from a 60-minute leadership briefing to a half-day ROGE workshop that ends with a completed scorecard.",
-    priceLabel: "From £395",
+      "A 60-minute conversation about how your business uses AI or plans to, followed by a one-page summary of practical next steps.\nLength: 60 minutes, online\nYou get: a one-page summary of next steps",
+    priceLabel: "60 minutes",
     sortOrder: 1,
     isPublished: true,
   },
   {
-    id: "default-check",
-    title: "ROGE Check",
+    id: "default-awareness",
+    title: "AI Awareness Training",
     description:
-      "A review of one AI tool or agent against the four ROGE questions, with a scorecard and a fix-first list, delivered within 10 working days.",
-    priceLabel: "£950",
+      "Practical AI education for business owners, teams and professionals: AI basics, generative versus agentic AI, common risks and responsible use.\nLeadership briefing: 60 minutes\nTeam session: 90 minutes, up to 20 people",
+    priceLabel: "60 or 90 minutes",
     sortOrder: 2,
     isPublished: true,
   },
   {
-    id: "default-governance",
-    title: "Governance starter pack",
+    id: "default-workshop",
+    title: "Responsible AI Workshop",
     description:
-      "An AI use policy, AI register and human review points, written for your organisation and ready to put to work.",
-    priceLabel: "From £2,500",
+      "An interactive session for organisations introducing AI: identifying use cases, understanding risks, human oversight and basic governance practices.\nShort workshop: 90 minutes, up to 20 people\nHalf day: up to 15 people",
+    priceLabel: "90 minutes or half day",
     sortOrder: 3,
+    isPublished: true,
+  },
+  {
+    id: "default-check",
+    title: "AI Governance Review (ROGE Check)",
+    description:
+      "A structured advisory review of one AI tool or agent against the four ROGE questions, with a scorecard and what to fix first.\nScope: one AI tool or agent\nDelivered in: 10 working days",
+    priceLabel: "10 working days",
+    sortOrder: 4,
     isPublished: true,
   },
 ];

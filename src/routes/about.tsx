@@ -27,11 +27,11 @@ export default function AboutPage() {
           </h1>
           <div className="mt-8 space-y-5 text-foreground/80 leading-relaxed">
             <p>
-              I'm Olabisi Olaigbe, an AI governance and assurance professional based in Edinburgh. I
-              trained as a chartered accountant (ACA, ICAN) and work in controls assurance in regulated
-              financial services, where my job is to check that important processes work and can be
-              evidenced. I apply the same discipline to AI through ROGE, and to the businesses I advise
-              on structure and systems.
+              I'm Olabisi Olaigbe, a chartered accountant based in Edinburgh, bringing business,
+              technology and governance together. I trained as a chartered accountant (ACA, ICAN) and
+              work in controls assurance in regulated financial services, where my job is to check that
+              important processes work and can be evidenced. I apply the same discipline to AI through
+              ROGE, and to the businesses I advise on structure and systems.
             </p>
             <p className="text-foreground/65 text-sm">
               I'm currently developing further specialist knowledge in AI governance and AI management
@@ -78,6 +78,7 @@ export default function AboutPage() {
                     <p className="font-semibold text-foreground">{v.name}</p>
                     <p className="text-foreground/65 mt-0.5">
                       {v.role}
+                      {v.name === "ROGE" ? " · AI education, governance and advisory" : ""}
                       {v.name === "Gidira" ? " · 700+ businesses joined in its first month" : ""}
                     </p>
                   </li>

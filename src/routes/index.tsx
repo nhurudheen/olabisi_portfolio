@@ -1,9 +1,9 @@
-import { Link } from "react-router-dom";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { SiteLayout } from "@/components/site-layout";
+import { BookCallScheduler } from "@/components/book-call-scheduler";
+import { ROGE_SUBJECT } from "@/lib/site";
 import { Reveal } from "@/components/reveal";
-import { ServiceRow } from "@/components/service-row";
-import { BookCallModal } from "@/components/book-call-modal";
 import { BlogCard } from "@/components/blog-card";
 import { CommunitySignup } from "@/components/community-signup";
 import { useServices } from "@/lib/services";
@@ -22,16 +22,28 @@ const ROGE_QUESTIONS = [
   { letter: "E", title: "Economical", line: "Is the value worth the cost?" },
 ];
 
+const SERVICE_FORMAT: Record<string, string> = {
+  "business-structure-review": "90 minutes",
+  "strategy-session": "60 minutes",
+};
+
+function firstLine(text: string | null | undefined) {
+  return (text ?? "").split("\n")[0] ?? "";
+}
+
 export default function HomePage() {
   const { data: services = [] } = useServices();
   const { data: rogeServices = [] } = useRogeServices();
   const { data: ventures = [] } = useVentures();
   const { data: posts = [] } = usePosts();
-  const [callOpen, setCallOpen] = useState(false);
+  const [bookingSubject, setBookingSubject] = useState<string | null>(null);
   const latestPosts = posts.slice(0, 3);
 
   const businessServices = services.filter((s) => s.category === "business");
   const careerServices = services.filter((s) => s.category === "career");
+  const homeVentures = ventures.filter(
+    (v) => !(v.isFlagship || v.name.trim().toUpperCase() === "ROGE"),
+  );
 
   return (
     <SiteLayout>
@@ -43,7 +55,7 @@ export default function HomePage() {
           <Reveal direction="up" className="md:col-span-7">
             <p className="eyebrow">AI Governance &amp; Assurance Professional</p>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.05] mt-5 tracking-tight">
-              I build things people can <span className="text-gradient-gold">trust</span>.
+              Bringing business, technology and <span className="text-gradient-gold">governance</span> together.
             </h1>
             <p className="mt-6 text-base md:text-lg text-foreground/75 max-w-xl leading-relaxed">
               I'm Olabisi Olaigbe, a chartered accountant. I help organisations govern and assure
@@ -71,7 +83,7 @@ export default function HomePage() {
               ].map((s) => (
                 <div key={s.v}>
                   <p className="font-display text-2xl text-gold">{s.k}</p>
-                  <p className="text-[11px] tracking-[0.14em] uppercase text-muted-foreground mt-1">{s.v}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{s.v}</p>
                 </div>
               ))}
             </div>
@@ -84,10 +96,12 @@ export default function HomePage() {
               </div>
               <Link
                 to="/roge"
-                className="absolute -bottom-6 left-0 sm:-left-6 bg-navy border border-electric px-5 py-4 max-w-[250px] block"
+                className="absolute -bottom-6 left-0 sm:-left-6 bg-navy border border-electric px-5 py-4 max-w-[260px] block"
               >
                 <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-teal">Now building</p>
-                <p className="font-display text-sm text-white mt-1 leading-snug">ROGE: AI governance and assurance</p>
+                <p className="font-display text-sm text-white mt-1 leading-snug">
+                  ROGE: AI education, governance and advisory
+                </p>
               </Link>
             </div>
           </Reveal>
@@ -100,48 +114,86 @@ export default function HomePage() {
           <Reveal>
             <p className="eyebrow text-brown">Work with me</p>
             <h2 className="font-display text-3xl md:text-4xl mt-3 text-[#14110E]">How I can help</h2>
+            <p className="text-base text-sandmuted max-w-2xl mt-3 leading-relaxed">
+              Every piece of work has a fixed scope and a fixed price, agreed before it starts. Book a
+              call and I'll suggest a first step and tell you what it costs.
+            </p>
           </Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
-            {/* AI governance and assurance */}
+            {/* For organisations */}
             <Reveal delay={80}>
               <div className="bg-navy text-white p-7 sm:p-10 h-full flex flex-col gap-5 border border-electric">
+                <img src={rogeLogo} alt="ROGE" className="h-11 w-auto self-start" />
                 <p className="eyebrow text-teal">For organisations</p>
-                <h3 className="font-display text-2xl md:text-3xl text-white">AI governance and assurance</h3>
-                <p className="text-sm text-rsoft">
-                  Delivered through ROGE, for organisations that want to adopt AI tools and agents safely.
+                <h3 className="font-display text-2xl md:text-3xl text-white">
+                  AI education, governance and advisory
+                </h3>
+                <p className="text-sm text-rsoft leading-relaxed">
+                  Delivered through ROGE, for businesses and teams that want to understand AI, manage
+                  its risks and adopt it responsibly.
                 </p>
                 <div className="flex flex-col">
-                  {rogeServices.slice(0, 3).map((s) => (
-                    <div key={s.id} className="flex items-start justify-between gap-4 py-3 border-t border-white/15">
+                  {rogeServices.slice(0, 4).map((s) => (
+                    <div key={s.id} className="flex items-start justify-between gap-4 py-3.5 border-t border-white/15">
                       <div className="min-w-0">
                         <p className="font-display text-base text-white leading-snug">{s.title}</p>
-                        <p className="text-xs text-rsoft mt-1 leading-relaxed">{s.description}</p>
+                        <p className="text-xs text-rsoft mt-1 leading-relaxed">{firstLine(s.description)}</p>
                       </div>
                       {s.priceLabel && (
-                        <p className="font-display text-base sm:text-lg text-white whitespace-nowrap">{s.priceLabel}</p>
+                        <p className="text-[13px] font-semibold text-rsoft whitespace-nowrap text-right">
+                          {s.priceLabel}
+                        </p>
                       )}
                     </div>
                   ))}
                 </div>
-                <Link
-                  to="/roge"
-                  className="mt-auto w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 bg-teal text-navy font-semibold text-xs tracking-[0.16em] uppercase px-6 py-4 hover:bg-white transition-colors"
-                >
-                  See ROGE services <ArrowRight className="h-4 w-4" />
-                </Link>
+                <div className="mt-auto flex flex-col sm:flex-row gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setBookingSubject(ROGE_SUBJECT)}
+                    className="cursor-pointer w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-teal text-navy font-semibold text-xs tracking-[0.16em] uppercase px-6 py-4 hover:bg-white transition-colors"
+                  >
+                    Book a call
+                  </button>
+                  <Link
+                    to="/roge"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/45 hover:border-white text-white font-semibold text-xs tracking-[0.16em] uppercase px-6 py-4 transition-colors"
+                  >
+                    See ROGE services
+                  </Link>
+                </div>
               </div>
             </Reveal>
 
-            {/* Business consulting */}
+            {/* For business owners */}
             <Reveal delay={150}>
               <div className="bg-white border border-sandline p-7 sm:p-10 h-full flex flex-col gap-4 text-[#14110E]">
                 <p className="eyebrow text-brown">For business owners</p>
                 <h3 className="font-display text-2xl md:text-3xl text-[#14110E]">Business consulting</h3>
                 <div className="flex flex-col">
                   {businessServices.length === 0 ? (
-                    <p className="text-sm text-sandmuted py-4 border-t border-sandline">Services are being updated. Please check back soon.</p>
+                    <p className="text-sm text-sandmuted py-4 border-t border-sandline">
+                      Services are being updated. Please check back soon.
+                    </p>
                   ) : (
-                    businessServices.map((s) => <ServiceRow key={s.id} service={s} />)
+                    businessServices.map((s) => (
+                      <div
+                        key={s.id}
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-5 py-3.5 border-t border-sandline"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-[#14110E] leading-snug">{s.title}</p>
+                          {s.description && (
+                            <p className="text-sm text-sandmuted mt-1 leading-relaxed">{s.description}</p>
+                          )}
+                        </div>
+                        {s.slug && SERVICE_FORMAT[s.slug] && (
+                          <p className="text-[13px] font-semibold text-sandmuted whitespace-nowrap text-right">
+                            {SERVICE_FORMAT[s.slug]}
+                          </p>
+                        )}
+                      </div>
+                    ))
                   )}
                 </div>
                 {careerServices.length > 0 && (
@@ -150,13 +202,18 @@ export default function HomePage() {
                       Career support
                     </p>
                     <div className="flex flex-col">
-                      {careerServices.map((s) => <ServiceRow key={s.id} service={s} compact />)}
+                      {careerServices.map((s) => (
+                        <div key={s.id} className="py-3 border-t border-sandline">
+                          <p className="text-[#14110E] leading-snug">{s.title}</p>
+                        </div>
+                      ))}
                     </div>
                   </>
                 )}
                 <button
-                  onClick={() => setCallOpen(true)}
-                  className="mt-auto w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 bg-[#14110E] text-white text-xs font-semibold tracking-[0.16em] uppercase px-7 py-4 hover:bg-brown transition-colors"
+                  type="button"
+                  onClick={() => setBookingSubject("Business consulting")}
+                  className="cursor-pointer mt-auto w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 bg-[#14110E] text-white text-xs font-semibold tracking-[0.16em] uppercase px-7 py-4 hover:bg-brown transition-colors"
                 >
                   Book a call
                 </button>
@@ -172,15 +229,16 @@ export default function HomePage() {
           <div className="border border-electric bg-navy text-white flex flex-col lg:flex-row">
             <div className="flex-1 p-7 sm:p-10 flex flex-col items-start gap-5">
               <div className="flex flex-wrap items-center gap-4">
-                <img src={rogeLogo} alt="ROGE" className="h-10 w-auto" />
+                <img src={rogeLogo} alt="ROGE" className="h-12 w-auto" />
                 <span className="border border-white/50 px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase text-white">
                   Flagship
                 </span>
               </div>
+              <p className="eyebrow text-teal">AI Education, Governance &amp; Advisory</p>
               <h2 className="font-display text-3xl md:text-4xl text-white">Keep your AI from going rogue.</h2>
               <p className="text-sm sm:text-base text-rsoft max-w-lg leading-relaxed">
-                ROGE is my AI governance and assurance practice. It helps organisations adopt AI tools
-                and agents safely, through training, reviews and practical governance.
+                ROGE helps businesses understand AI, manage its risks and make more informed decisions
+                about adoption, through training, workshops and advisory support.
               </p>
               <Link
                 to="/roge"
@@ -204,13 +262,13 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* Latest from the blog */}
+      {/* Latest writing */}
       {latestPosts.length > 0 && (
         <section className="border-t border-border/60">
           <div className="mx-auto max-w-6xl px-5 sm:px-8 py-20">
             <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <p className="eyebrow">Blog</p>
+                <p className="eyebrow">From the blog</p>
                 <h2 className="font-display text-3xl md:text-4xl mt-3">Latest writing</h2>
               </div>
               <Link
@@ -243,9 +301,9 @@ export default function HomePage() {
             <p className="eyebrow">Ventures</p>
             <h2 className="font-display text-3xl md:text-4xl mt-3">What I'm building</h2>
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-            {ventures.map((v, i) => (
-              <Reveal key={v.id} delay={i * 80} className={v.isFlagship ? "md:col-span-2 lg:col-span-3" : ""}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+            {homeVentures.map((v, i) => (
+              <Reveal key={v.id} delay={i * 80} className="h-full">
                 <VentureCard venture={v} />
               </Reveal>
             ))}
@@ -282,8 +340,8 @@ export default function HomePage() {
               Let's talk about what's <span className="text-gradient-gold">next</span>.
             </h2>
             <p className="text-foreground/70 mt-4">
-              ROGE enquiries, business consulting, speaking or partnerships. Share a few details
-              and I'll reply within two business days.
+              AI training and workshops, business consulting, speaking or partnerships. Share a few
+              details and I'll reply within two business days.
             </p>
           </div>
           <Link
@@ -295,43 +353,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {callOpen && <BookCallModal onClose={() => setCallOpen(false)} />}
+      {bookingSubject && (
+        <BookCallScheduler subject={bookingSubject} onClose={() => setBookingSubject(null)} />
+      )}
     </SiteLayout>
   );
 }
 
 function VentureCard({ venture }: { venture: Venture }) {
-  const isRoge = venture.isFlagship || venture.name.trim().toUpperCase() === "ROGE";
   const external = !!venture.linkUrl && /^https?:\/\//i.test(venture.linkUrl);
 
   return (
-    <article
-      className={`h-full flex flex-col gap-3 p-7 border transition-colors ${
-        isRoge ? "bg-navy border-electric text-white" : "bg-card border-border/60 hover:border-gold/60"
-      }`}
-    >
-      <div className="flex flex-wrap items-center gap-3">
-        {venture.imageUrl ? (
-          <img src={venture.imageUrl} alt={venture.name} className="h-10 w-auto object-contain" />
-        ) : isRoge ? (
-          <img src={rogeLogo} alt="ROGE" className="h-9 w-auto" />
-        ) : null}
-        {venture.role && (
-          <p className={`text-[11px] tracking-[0.18em] uppercase font-semibold ${isRoge ? "text-teal" : "text-gold"}`}>
-            {venture.role}
-          </p>
-        )}
-        {venture.isFlagship && (
-          <span className="border border-white/50 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] uppercase text-white">
-            Flagship
-          </span>
-        )}
-      </div>
-      <h3 className={`font-display text-2xl leading-tight ${isRoge ? "text-white" : ""}`}>{venture.name}</h3>
+    <article className="h-full flex flex-col gap-3 p-7 bg-card border border-border/60 hover:border-gold/60 transition-colors">
+      {venture.role && (
+        <p className="eyebrow text-[11px]">{venture.role}</p>
+      )}
+      <h3 className="font-display text-2xl leading-tight">{venture.name}</h3>
       {venture.description && (
-        <p className={`text-sm leading-relaxed flex-1 ${isRoge ? "text-rsoft" : "text-foreground/70"}`}>
-          {venture.description}
-        </p>
+        <p className="text-[15px] text-foreground/70 leading-relaxed flex-1">{venture.description}</p>
       )}
       {venture.linkUrl && (
         <div className="mt-2">
@@ -340,18 +379,14 @@ function VentureCard({ venture }: { venture: Venture }) {
               href={venture.linkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase border-b pb-1 ${
-                isRoge ? "text-white border-white/40 hover:border-white" : "text-gold border-gold/40 hover:text-gold-deep"
-              }`}
+              className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase border-b pb-1 text-gold border-gold/40 hover:text-gold-deep"
             >
               {venture.linkLabel || "Visit"} <ExternalLink className="h-3 w-3" />
             </a>
           ) : (
             <Link
               to={venture.linkUrl}
-              className={`inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase border-b pb-1 ${
-                isRoge ? "text-white border-white/40 hover:border-white" : "text-gold border-gold/40 hover:text-gold-deep"
-              }`}
+              className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase border-b pb-1 text-gold border-gold/40 hover:text-gold-deep"
             >
               {venture.linkLabel || "Learn more"} <ArrowRight className="h-3 w-3" />
             </Link>

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { BookCallScheduler } from "@/components/book-call-scheduler";
+import { ROGE_SUBJECT } from "@/lib/site";
 import { ArrowLeft, Clock, Linkedin, Mail } from "lucide-react";
 import { SiteLayout } from "@/components/site-layout";
 import { BlogCard, BlogCover } from "@/components/blog-card";
 import { CommunitySignup } from "@/components/community-signup";
 import { Markdown } from "@/components/markdown";
-import { BookCallModal } from "@/components/book-call-modal";
 import {
   categoryLabel,
   formatPostDate,
@@ -19,7 +20,7 @@ import portrait from "@/assets/olabisi-portrait.jpg";
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const { data: posts = [], isLoading } = usePosts();
-  const [callOpen, setCallOpen] = useState(false);
+  const [bookingSubject, setBookingSubject] = useState<string | null>(null);
 
   const post = posts.find((p) => p.slug === slug) ?? null;
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
@@ -85,7 +86,7 @@ export default function BlogPostPage() {
     <SiteLayout>
       <article className="mx-auto max-w-3xl px-5 sm:px-8 pt-14 pb-10">
         <Link to="/blog" className="inline-flex items-center gap-2 text-xs tracking-[0.16em] uppercase text-gold hover:text-gold-deep">
-          <ArrowLeft className="h-3.5 w-3.5" /> All writing
+          <ArrowLeft className="h-3.5 w-3.5" /> All posts
         </Link>
 
         <p className="eyebrow mt-8">{categoryLabel(post.category)}</p>
@@ -142,32 +143,34 @@ export default function BlogPostPage() {
             <>
               <p className="eyebrow text-teal">ROGE</p>
               <h2 className="font-display text-2xl sm:text-3xl text-white mt-3 leading-tight">
-                Talk to ROGE about a workshop or a ROGE Check.
+                Using AI in your business? Let's make sense of it.
               </h2>
               <p className="text-rsoft mt-3 max-w-lg leading-relaxed">
                 Training, a check of one AI tool or agent, or practical governance support for your team.
               </p>
-              <Link
-                to="/contact?subject=roge"
-                className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-teal text-navy font-semibold text-xs tracking-[0.16em] uppercase px-6 py-4 hover:bg-white transition-colors"
+              <button
+                type="button"
+                onClick={() => setBookingSubject(ROGE_SUBJECT)}
+                className="cursor-pointer mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-teal text-navy font-semibold text-xs tracking-[0.16em] uppercase px-6 py-4 hover:bg-white transition-colors"
               >
-                Talk to ROGE
-              </Link>
+                Book a call
+              </button>
             </>
           ) : (
             <>
               <p className="eyebrow">Business consulting</p>
               <h2 className="font-display text-2xl sm:text-3xl text-white mt-3 leading-tight">
-                Book a strategy session.
+                Let's talk about what's next.
               </h2>
               <p className="text-rsoft mt-3 max-w-lg leading-relaxed">
-                One hour on one decision, with a written plan afterwards.
+                Business Structure and Systems Review, a 1:1 Strategy Session or career support.
               </p>
               <button
-                onClick={() => setCallOpen(true)}
-                className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold text-primary-foreground font-semibold text-xs tracking-[0.16em] uppercase px-6 py-4 hover:bg-gold-deep transition-colors"
+                type="button"
+                onClick={() => setBookingSubject("Business consulting")}
+                className="cursor-pointer mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold text-primary-foreground font-semibold text-xs tracking-[0.16em] uppercase px-6 py-4 hover:bg-gold-deep transition-colors"
               >
-                Book a strategy session
+                Book a call
               </button>
             </>
           )}
@@ -191,7 +194,9 @@ export default function BlogPostPage() {
         <CommunitySignup variant="box" />
       </section>
 
-      {callOpen && <BookCallModal onClose={() => setCallOpen(false)} />}
+      {bookingSubject && (
+        <BookCallScheduler subject={bookingSubject} onClose={() => setBookingSubject(null)} />
+      )}
     </SiteLayout>
   );
 }

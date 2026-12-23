@@ -62,9 +62,10 @@ create trigger ventures_updated_at before update on public.ventures
 insert into public.roge_services (title, description, price_label, sort_order)
 select v.title, v.description, v.price_label, v.sort_order
 from (values
-  ('Workshops and training', 'Practical AI training for senior teams and staff, from a 60-minute leadership briefing to a half-day ROGE workshop that ends with a completed scorecard.', 'From £395', 1),
-  ('ROGE Check', 'A review of one AI tool or agent against the four ROGE questions, with a scorecard and a fix-first list, delivered within 10 working days.', '£950', 2),
-  ('Governance starter pack', 'An AI use policy, AI register and human review points, written for your organisation and ready to put to work.', 'From £2,500', 3)
+  ('AI Discovery Session', E'A 60-minute conversation about how your business uses AI or plans to, followed by a one-page summary of practical next steps.\nLength: 60 minutes, online\nYou get: a one-page summary of next steps', '60 minutes', 1),
+  ('AI Awareness Training', E'Practical AI education for business owners, teams and professionals: AI basics, generative versus agentic AI, common risks and responsible use.\nLeadership briefing: 60 minutes\nTeam session: 90 minutes, up to 20 people', '60 or 90 minutes', 2),
+  ('Responsible AI Workshop', E'An interactive session for organisations introducing AI: identifying use cases, understanding risks, human oversight and basic governance practices.\nShort workshop: 90 minutes, up to 20 people\nHalf day: up to 15 people', '90 minutes or half day', 3),
+  ('AI Governance Review (ROGE Check)', E'A structured advisory review of one AI tool or agent against the four ROGE questions, with a scorecard and what to fix first.\nScope: one AI tool or agent\nDelivered in: 10 working days', '10 working days', 4)
 ) as v(title, description, price_label, sort_order)
 where not exists (select 1 from public.roge_services);
 

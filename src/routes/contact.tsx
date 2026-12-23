@@ -65,8 +65,9 @@ export default function ContactPage() {
             Let's talk about what's <span className="text-gradient-gold">next.</span>
           </h1>
           <p className="text-foreground/70 mt-5 max-w-md">
-            ROGE enquiries, business consulting, speaking or partnerships. Share a few details and
-            I'll reply within two business days.
+            AI training and workshops, business consulting, speaking or partnerships. Share a few
+            details and I'll reply within two business days. To book a call, suggest two or three times
+            that suit you.
           </p>
           <ul className="mt-10 space-y-4 text-sm">
             <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-gold" /><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-gold">{CONTACT_EMAIL}</a></li>

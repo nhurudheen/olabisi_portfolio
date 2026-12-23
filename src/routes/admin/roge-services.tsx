@@ -46,7 +46,7 @@ export default function AdminRogeServices() {
     { key: "sn", header: "S/N", render: (row) => services.findIndex((item) => item.id === row.id) + 1 },
     { key: "title", header: "Title" },
     { key: "description", header: "Description", render: (r) => <span className="text-xs text-muted-foreground">{r.description}</span>, csv: (r) => r.description },
-    { key: "price_label", header: "Home price label", render: (r) => r.price_label || "—" },
+    { key: "price_label", header: "Format / duration", render: (r) => r.price_label || "—" },
     { key: "sort_order", header: "Order" },
     { key: "is_published", header: "Published", render: (r) => (r.is_published ? "Yes" : "Hidden") },
     {
@@ -72,7 +72,7 @@ export default function AdminRogeServices() {
         <div>
           <h2 className="font-display text-xl">ROGE services</h2>
           <p className="text-xs text-muted-foreground mt-1">
-            Shown on the ROGE page (no prices there) and on the home page card (with the price label).
+            Shown on the home page card (with the format line) and on the ROGE page (with no prices).
           </p>
         </div>
         {!isError && (
@@ -135,8 +135,10 @@ function RogeServiceForm({ editing, onClose, onSaved }: { editing: RogeServiceRo
             <label className="eyebrow block mb-2">Description</label>
             <textarea required rows={5} value={desc} onChange={(e) => setDesc(e.target.value)} className="w-full bg-background border border-border focus:border-gold outline-none px-4 py-3 text-sm" />
           </div>
-          <F label="Starting price label (home page only)" value={priceLabel} onChange={setPriceLabel} placeholder="From £395" />
-          <p className="text-xs text-muted-foreground -mt-2">Leave empty to hide the price. The ROGE page never shows prices.</p>
+          <F label="Format or duration line" value={priceLabel} onChange={setPriceLabel} placeholder="e.g. 60 minutes" />
+          <p className="text-xs text-muted-foreground -mt-2">
+            No prices. Add detail lines in the description on new lines, as Label: value.
+          </p>
           <F label="Display order" type="number" value={order} onChange={setOrder} />
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} /> Published</label>
           <button disabled={busy} className="w-full bg-gold text-primary-foreground font-semibold text-xs tracking-[0.16em] uppercase py-3.5 hover:bg-gold-deep disabled:opacity-60 inline-flex items-center justify-center gap-2">
